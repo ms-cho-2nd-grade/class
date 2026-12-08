@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2학년 한국어반 ♥ Class Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style id="app-style">
+@font-face{font-family:"GWModu";src:local("강원교육모두 Bold"),local("GangwonEduModu-Bold"),local("Gangwon Edu Modu Bold"),local("GangwonEduModuBold");font-weight:100 900;font-display:swap}
+:root{--bg:#EAF5FF;--paper:#FFFFFF;--ink:#2B2B2B;--muted:#6B6B6B;--line:#2B2B2B;--rule:#C9C9C9;--bar:#F1F1F1;--soft:#F6F6F6;--sky1:#AEE0FF;--sky2:#E3F4FF;--grass:#8FD17A;--grass2:#6FBF5C;--cloud:#FFFFFF;--tape:rgba(255,214,102,.75);--note:#FFF6D6;
+--ko:#E8505B;--ko-l:#FFE3E5;--ma:#3B7DDD;--ma-l:#DDEBFF;--so:#E39A1B;--so-l:#FFEFD1;--sc:#3FA45B;--sc-l:#DDF3E2;--btn:#2B2B2B;--btn-ink:#FFFFFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202B;--paper:#1D2833;--ink:#EEF2F5;--muted:#A9B4BE;--line:#D9E0E6;--rule:#3F4C58;--bar:#26323D;--soft:#24303B;--sky1:#22415E;--sky2:#2E5476;--grass:#4E8F42;--grass2:#3E7A33;--cloud:#DCE7F0;--tape:rgba(255,214,102,.45);--note:#2F2C1E;--ko:#FF8089;--ko-l:#3F2629;--ma:#86AEFF;--ma-l:#22314A;--so:#F2B54B;--so-l:#3D3120;--sc:#6CD08A;--sc-l:#1F3A29;--btn:#EEF2F5;--btn-ink:#14202B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14202B;--paper:#1D2833;--ink:#EEF2F5;--muted:#A9B4BE;--line:#D9E0E6;--rule:#3F4C58;--bar:#26323D;--soft:#24303B;--sky1:#22415E;--sky2:#2E5476;--grass:#4E8F42;--grass2:#3E7A33;--cloud:#DCE7F0;--tape:rgba(255,214,102,.45);--note:#2F2C1E;--ko:#FF8089;--ko-l:#3F2629;--ma:#86AEFF;--ma-l:#22314A;--so:#F2B54B;--so-l:#3D3120;--sc:#6CD08A;--sc-l:#1F3A29;--btn:#EEF2F5;--btn-ink:#14202B;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"GWModu","Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:500;font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 96px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ma);outline-offset:2px;border-radius:8px}
+/* sky scene */
+.scene{position:relative;height:262px;margin:0 -16px 18px;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden;border-radius:0 0 28px 28px}
+@media (min-width:792px){.scene{margin:0 0 18px;border-radius:0 0 28px 28px}}
+.cloud{position:absolute;color:var(--cloud);opacity:.95;animation:drift linear infinite}
+.cloud svg{display:block;width:100%;height:auto}
+.c1{top:18px;width:92px;animation-duration:70s;animation-delay:-20s}
+.c2{top:58px;width:120px;animation-duration:95s;animation-delay:-60s}
+.c3{top:30px;width:70px;animation-duration:80s;animation-delay:-5s}
+@keyframes drift{from{left:-140px}to{left:100%}}
+.hill{position:absolute;left:0;right:0;bottom:0;height:62px}
+.hill svg{display:block;width:100%;height:100%}
+.runner{position:absolute;z-index:3;bottom:26px;left:0;width:100%;height:84px;pointer-events:none}
+.runner .flip{position:absolute;left:14%;bottom:0;display:flex;align-items:flex-end;gap:2px;animation:sway 9s ease-in-out infinite alternate}
+.runner .girl{animation-delay:-.19s}
+.runner img{display:block;height:84px;width:auto}
+@keyframes sway{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+.runner{transform:none}
+@keyframes face{0%{transform:scaleX(-1)}50%{transform:scaleX(1)}}
+@keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
+.scene-top{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+.classname{margin:0;background:var(--paper);border-radius:999px;padding:4px 14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.classname .h{color:var(--ko)}
+.lang{display:flex;background:var(--paper);border-radius:999px;padding:3px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.lang button{border:0;background:none;padding:4px 12px;border-radius:999px;color:var(--muted);font-size:15px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.titlecard{position:absolute;left:50%;top:62px;transform:translateX(-50%);text-align:center;z-index:2;background:var(--paper);border-radius:20px;padding:10px 26px 10px;box-shadow:0 3px 0 rgba(0,0,0,.08);white-space:nowrap}
+h1{font-size:clamp(22px,5.5vw,28px);line-height:1.2;margin:0;font-weight:700}
+.week{margin:2px 0 0;font-size:15px}
+.updated{margin:0;font-size:13px;color:var(--muted)}
+/* boxes */
+.box{position:relative;background:var(--paper);border:3px solid color-mix(in srgb,var(--c,var(--rule)) 35%,var(--paper));border-radius:28px;box-shadow:0 4px 0 color-mix(in srgb,var(--c,var(--rule)) 18%,transparent);margin-bottom:20px;overflow:visible}
+.box>h2{margin:0;background:var(--cl,var(--bar));border-radius:25px 25px 0 0;font-size:19px;font-weight:700;padding:10px 18px 8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.box>h2 .name{display:inline-flex;align-items:center;gap:8px;color:var(--c,var(--ink))}
+.box>h2 .name i{width:14px;height:14px;border-radius:50%;background:var(--c);display:inline-block}
+.box>h2 .alt{font-size:15px;font-weight:500;color:var(--muted)}
+.box.note{--c:#E5B93C;background:var(--note);border-style:solid;border-width:0;border-radius:6px;box-shadow:0 3px 0 rgba(0,0,0,.06);margin-top:30px}
+.box.note>h2{background:none;border-radius:0;margin:0;padding:18px 18px 4px}
+.box.note::before,.box.note::after{content:"";position:absolute;top:-12px;width:78px;height:24px;background:var(--tape)}
+.box.note::before{left:22px;transform:rotate(-5deg)}
+.box.note::after{right:22px;transform:rotate(4deg)}
+.box.note .tr{border-bottom-color:rgba(160,130,40,.35)}
+.box.note .tr dt{border-right-color:rgba(160,130,40,.35)}
+.tbl{margin:0;padding:4px 0 6px}
+.tr{display:grid;grid-template-columns:118px 1fr;border-bottom:2px dotted color-mix(in srgb,var(--c,var(--rule)) 30%,var(--paper));margin:0 12px}
+.tr:last-child{border-bottom:0}
+.tr dt{padding:9px 10px 9px 6px;font-size:15px;color:color-mix(in srgb,var(--c,var(--muted)) 70%,var(--ink))}
+.tr dd{margin:0;padding:9px 6px 9px 6px;white-space:pre-line}
+.tr dd:empty::before{content:"-";color:var(--muted)}
+.prog{white-space:normal;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prog b{font-weight:700;font-size:20px;color:var(--c,var(--ink))}
+.prog .dots{display:inline-flex;gap:6px;align-items:center}.prog .dots i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--c,var(--ink));background:var(--paper)}.prog .dots i.on{background:var(--c,var(--ink))}
+.prog .meter{display:inline-block;width:150px;height:14px;border-radius:999px;background:var(--cl,var(--soft));position:relative;overflow:hidden}
+.prog .meter i{position:absolute;left:0;top:0;bottom:0;background:var(--c,var(--ink));border-radius:999px}
+.thumb{display:block;max-width:240px;border:2px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:2px}
+.thumb img{display:block;width:100%;background:#fff}
+.sheetlinks{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+.sheetlinks a,.sheetlinks summary{display:inline-block;border:2px solid var(--c,var(--line));color:var(--c,var(--ink));background:var(--paper);border-radius:999px;padding:4px 14px;font-size:15px;text-decoration:none;cursor:pointer;list-style:none}
+.sheetlinks summary::-webkit-details-marker{display:none}
+.sheetlinks details{width:100%}
+.sheetlinks details img{display:block;width:100%;max-width:520px;margin-top:8px;border:2px solid var(--rule);border-radius:12px;background:#fff}
+.notice-body{margin:0;padding:10px 18px 14px;white-space:pre-line}
+footer{text-align:center;margin-top:22px;font-size:15px}
+footer .h{color:var(--ko)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--btn);color:var(--btn-ink);border:0;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;z-index:20;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.fab[hidden]{display:none}
+@media (max-width:520px){.scene{height:282px}.runner img{height:74px}.titlecard{top:60px;padding:8px 18px}.tr{grid-template-columns:1fr}.tr dt{padding:8px 4px 0;font-size:14px}.tr dd{padding:2px 4px 9px}.box>h2{padding:9px 16px 7px}.prog .meter{width:110px}}
+@media (prefers-reduced-motion:reduce){.cloud,.runner,.runner .flip,.runner img{animation:none}.c1{left:8%}.c2{left:60%}.c3{left:35%}}
+/* editor */
+#editor{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:30;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#editor[hidden]{display:none}
+.ed-bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px}
+.ed-bar h2{margin:0;font-size:19px}
+.ed-bar .btns{display:flex;gap:8px}
+.b{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 14px;font-size:15px}
+.b.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.b:disabled{opacity:.5;cursor:default}
+.ed{max-width:720px;margin:0 auto;padding:18px 18px 60px}
+.ed fieldset{border:0;background:var(--paper);border-radius:18px;padding:16px 18px;margin:0 0 16px;border-top:6px solid var(--c,var(--line))}
+.ed legend{font-size:20px;font-weight:900;color:var(--c,var(--ink));padding:0;float:left;width:100%;margin-bottom:10px}
+.ed label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px;clear:both}
+.ed input[type=text],.ed input[type=date],.ed textarea{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;font-weight:500;font-size:16px}
+.ed textarea{min-height:64px;resize:vertical}
+.stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stepper button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:22px;line-height:1}
+.stepper input{width:76px!important;text-align:center}
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:7px 12px;font-size:15px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.tip{font-size:14px;color:var(--muted);font-weight:500;margin:6px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--btn);color:var(--btn-ink);padding:10px 18px;border-radius:12px;font-size:15px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (max-width:420px){.two{grid-template-columns:1fr}.subject{padding:18px 16px}.dot{width:15px;height:15px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="editor" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script id="state" type="application/json">{"updated": "2026-12-08T08:33:00.000Z", "weekOf": "2026-12-07", "packet": {"sent": "2026-12-07", "due": "2026-12-14", "ko": "숙제는 하루에 한 장씩만 해 주세요. 여러 장을 한 번에 몰아서 하지 마세요.\n2학년은 소리 내어 읽는 힘을 키우기에 아주 중요한 시기예요. 아이가 글을 여러 번 소리 내어 읽을 수 있도록 옆에서 들어 주시고 칭찬해 주세요. 모르는 단어는 동그라미만 치고 넘어가도 괜찮아요.", "en": "Please have your child do just one page a day. Please don’t do several pages at once.\nSecond grade is an important time to build reading fluency. Please listen while your child reads out loud, several times if they can, and cheer them on. If there’s a word they don’t know, they can circle it and keep going."}, "note": {"ko": "", "en": ""}, "fontAssetId": "gangwon-modu-bold.woff", "subjects": [{"id": "ko", "current": 13, "total": 30, "unit": {"ko": "JY Korean 2 · 13과 (전체 30과 중 13과)", "en": "JY Korean 2 · Lesson 13 (13 of 30)"}, "now": {"ko": "문법: JY Korean 2 13과, 격식체 ‘-습니다/-ㅂ니다’로 말하고 쓰기 연습\n읽기: 「문어」 (설명하는 글): 문어가 위험할 때 몸의 모양과 색깔을 어떻게 바꾸는지 읽어요.\n쓰기: 지난달에 읽은 이야기 「작은 올빼미의 대모험」으로 독후감 쓰기를 이어서 해요.", "en": "Grammar: JY Korean 2, Lesson 13. We’re practicing the formal polite ending ‘-습니다/-ㅂ니다’, used in speeches, the news and writing.\nReading: 「문어」 (Octopus), an informational text about how an octopus changes its shape and color to stay safe.\nWriting: We’re continuing our book report on 「작은 올빼미의 대모험」 (The Little Owl’s Big Adventure), the story we read last month."}, "next": {"ko": "12월 15일(화): 「작은 올빼미의 대모험」 읽기 시험\n12월 22일(화): 한국어 시험\n받아쓰기 시험: 매주 월요일", "en": "Tue, Dec 15: Reading test on 「작은 올빼미의 대모험」\nTue, Dec 22: Korean lesson test\nDictation (spelling) test: every Monday"}, "help": {"ko": "아이에게 「문어」 글을 소리 내어 읽어 달라고 해 주세요. 다 읽으면 \"문어는 위험할 때 어떻게 해?\" 하고 물어봐 주세요.", "en": "Ask your child to read the 「문어」 (Octopus) passage out loud to you. Then ask, \"What does an octopus do when it’s in danger?\""}, "hideProgress": true}, {"id": "ma", "current": 5, "total": 5, "unit": {"ko": "Unit 2 · Lesson 11: 시계 읽기", "en": "Unit 2 · Lesson 11: Telling Time"}, "now": {"ko": "Lesson 11 세션 1~5를 모두 마쳤어요 (12월 1일 ~ 12월 7일)\n12월 8일(화): Lesson 11 퀴즈", "en": "Finished all 5 sessions of Lesson 11 (Dec 1 to Dec 7)\nTue, Dec 8: Lesson 11 quiz"}, "next": {"ko": "12월 10일(목): Unit 2 단원평가", "en": "Thu, Dec 10: Unit 2 assessment"}, "help": {"ko": "목요일 단원평가 전에 집에서 함께 연습해 보세요.\n· 시계를 보며 \"지금 몇 시 몇 분이야?\" 하고 물어보기\n· 집에 있는 동전과 지폐로 \"25센트 동전 2개와 10센트 동전 3개는 모두 얼마일까?\" 같은 문제 내기", "en": "Before Thursday’s test, practice together at home.\n· Look at a clock and ask, “What time is it?”\n· Count real coins and bills. Try a question like “You have 2 quarters and 3 dimes. How much money is that?”"}, "progUnit": {"ko": "세션", "en": "sessions"}, "progStyle": "dots"}, {"id": "so", "current": 2, "total": 6, "unit": {"ko": "1월 새 단원: Buyers and Sellers (구매자와 판매자)", "en": "New unit in January: Buyers and Sellers"}, "now": {"ko": "12월에는 사회 수업이 없어요.", "en": "No Social Studies lessons in December."}, "next": {"ko": "1월부터: Buyers and Sellers (구매자와 판매자), 지역 화폐", "en": "Starting in January: Buyers and Sellers, and local currency"}, "help": {"ko": "가게에 갈 때 아이와 함께 물건값을 보고, 돈을 직접 내 보게 해 주세요.", "en": "When you go shopping, look at prices together and let your child pay."}, "hideProgress": true}, {"id": "sc", "current": 2, "total": 5, "unit": {"ko": "2월 새 단원: 지형 (Landforms)", "en": "New unit in February: Landforms"}, "now": {"ko": "12월과 1월에는 과학 수업이 없어요.", "en": "No Science lessons in December or January."}, "next": {"ko": "2월부터: 지형 (산, 골짜기, 평원, 사막 같은 땅의 모양)", "en": "Starting in February: Landforms (mountains, valleys, plains, deserts and other shapes of the land)"}, "help": {"ko": "", "en": ""}, "hideProgress": true}], "notice": {"ko": "12월 23일 수요일부터 1월 8일 금요일까지 겨울방학이에요. 1월 11일 월요일에 다시 만나요!", "en": "Winter break is from Wednesday, December 23 through Friday, January 8. School starts again on Monday, January 11."}}</script>
+<script id="app-script">
+(function(){
+"use strict";
+var HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<title>2학년 한국어반 ♥ Class Progress</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">\n';
+var BODY='<div id="app"></div>\n<div id="editor" hidden></div>\n<div id="toast" role="status" aria-live="polite"></div>\n';
+var STYLE=document.getElementById("app-style").textContent;
+var SCRIPT=document.getElementById("app-script").textContent;
+var S=JSON.parse(document.getElementById("state").textContent);
+
+var SUBJ={
+  ko:{c:"var(--ko)",cl:"var(--ko-l)",en:"Korean",ko:"한국어",e:"가"},
+  ma:{c:"var(--ma)",cl:"var(--ma-l)",en:"Math",ko:"수학",e:"🔢"},
+  so:{c:"var(--so)",cl:"var(--so-l)",en:"Social Studies",ko:"사회",e:"🗺️"},
+  sc:{c:"var(--sc)",cl:"var(--sc-l)",en:"Science",ko:"과학",e:"🌱"}
+};
+var T={
+  en:{title:"Class Progress",week:"Week of",updated:"Last updated",packet:"Homework Packet",sent:"Sent home",due:"Due",msg:"Note",unit:"Unit",progress:"Progress",now:"This week",next:"Coming up",help:"At home",note:"Note from the teacher",notice:"Announcements",sheet:"Review sheet",open:"Open full size",key:"Answer key (English)"},
+  ko:{title:"우리 반 진도",week:"주",updated:"업데이트",packet:"숙제 패킷",sent:"나간 날",due:"내는 날",msg:"안내",unit:"단원",progress:"진도",now:"이번 주",next:"다음에",help:"집에서",note:"선생님 말씀",notice:"전체 공지",sheet:"복습지",open:"크게 보기",key:"정답지 보기"}
+};
+var lang="en";
+try{lang=localStorage.getItem("progress-lang")||"en"}catch(e){}
+if(lang!=="en"&&lang!=="ko")lang="en";
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function tx(o){if(!o)return"";return(o[lang]||o[lang==="en"?"ko":"en"]||"")}
+function fmtDate(iso,opts){if(!iso)return"";var d=new Date(iso+"T12:00:00");if(isNaN(d))return"";return d.toLocaleDateString(lang==="en"?"en-US":"ko-KR",opts||{month:"long",day:"numeric",weekday:"short"})}
+function rel(iso){var d=new Date(iso);if(isNaN(d))return"";var s=Math.min(0,(d-Date.now())/1000),a=Math.abs(s);var rtf=new Intl.RelativeTimeFormat(lang==="en"?"en":"ko",{numeric:"auto"});
+  if(a<60)return lang==="en"?"just now":"방금";if(a<3600)return rtf.format(Math.round(s/60),"minute");if(a<86400)return rtf.format(Math.round(s/3600),"hour");if(a<86400*7)return rtf.format(Math.round(s/86400),"day");
+  return d.toLocaleDateString(lang==="en"?"en-US":"ko-KR",{month:"long",day:"numeric"})}
+
+function blob(id){return /[./]/.test(id)?id:"/_blob/"+id}
+function applyFont(id){var el=document.getElementById("font-asset");if(!id){if(el)el.remove();return}
+  if(!el){el=document.createElement("style");el.id="font-asset";document.head.appendChild(el)}
+  el.textContent='@font-face{font-family:"GWModu";src:url("'+blob(id)+'");font-weight:100 900;font-display:swap}'}
+
+function prog(sj,L){var t=Math.max(1,+sj.total||1),c=Math.min(t,Math.max(0,+sj.current||0));
+  return'<span class="prog"><b>'+c+'</b> / '+t+(sj.progUnit?" "+esc(tx(sj.progUnit)):"")+(sj.progStyle==="dots"&&t<=12?'<span class="dots" aria-hidden="true">'+Array.apply(null,Array(t)).map(function(_,i){return'<i'+(i<c?' class="on"':'')+'></i>'}).join("")+"</span>":'<span class="meter" aria-hidden="true"><i style="width:'+(c/t*100)+'%"></i></span>')+'</span>'}
+function sheetHtml(sj,L){var sh=sj.sheet;if(!sh||!sh.page)return"";
+  return'<div class="tr"><dt>'+L.sheet+'</dt><dd><a class="thumb" href="'+esc(blob(sh.page))+'" target="_blank" rel="noopener"><img src="'+esc(blob(sh.page))+'" alt="'+L.sheet+'" loading="lazy"></a><div class="sheetlinks"><a href="'+esc(blob(sh.page))+'" target="_blank" rel="noopener">'+L.open+'</a>'+
+    (sh.key?'<details><summary>'+L.key+'</summary><img src="'+esc(blob(sh.key))+'" alt="'+L.key+'" loading="lazy"></details>':"")+"</div></dd></div>"}
+function longDate(iso){var d=new Date(iso);if(isNaN(d))return"";return d.toLocaleDateString(lang==="en"?"en-US":"ko-KR",{month:"long",day:"numeric"})}
+function render(){
+  var L=T[lang];document.documentElement.lang=lang;
+  var h='<div class="wrap"><header class="scene"><div class="cloud c1"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M22 44c-10 0-17-6-17-14s8-14 17-13c3-9 12-15 22-14 9 0 16 5 19 12 4-3 9-4 13-3 9 1 15 8 15 15 7 0 13 6 13 12 0 3-2 5-5 5z" fill="currentColor" stroke="#9AB8CF" stroke-width="2.5"/></svg></div><div class="cloud c2"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M22 44c-10 0-17-6-17-14s8-14 17-13c3-9 12-15 22-14 9 0 16 5 19 12 4-3 9-4 13-3 9 1 15 8 15 15 7 0 13 6 13 12 0 3-2 5-5 5z" fill="currentColor" stroke="#9AB8CF" stroke-width="2.5"/></svg></div><div class="cloud c3"><svg viewBox="0 0 120 50" aria-hidden="true"><path d="M22 44c-10 0-17-6-17-14s8-14 17-13c3-9 12-15 22-14 9 0 16 5 19 12 4-3 9-4 13-3 9 1 15 8 15 15 7 0 13 6 13 12 0 3-2 5-5 5z" fill="currentColor" stroke="#9AB8CF" stroke-width="2.5"/></svg></div>'+
+    '<div class="scene-top"><p class="classname">2학년 한국어반 <span class="h">♥</span></p>'+
+    '<div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="'+(lang==="en")+'">English</button><button data-lang="ko" aria-pressed="'+(lang==="ko")+'">한국어</button></div></div>'+
+    '<div class="titlecard"><h1>'+L.title+"</h1>"+
+    '<p class="week">'+(lang==="en"?L.week+" "+esc(fmtDate(S.weekOf,{month:"long",day:"numeric"})):esc(fmtDate(S.weekOf,{month:"long",day:"numeric"}))+" "+L.week)+"</p>"+
+    '<p class="updated">'+L.updated+": "+esc(longDate(S.updated))+"</p></div>"+
+    '<div class="hill"><svg viewBox="0 0 800 62" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C120 6 230 10 330 22S560 40 660 20 780 8 800 14V62H0z" fill="var(--grass2)"/><path d="M0 36C140 22 260 30 380 36S620 44 800 28V62H0z" fill="var(--grass)"/></svg></div><div class="runner" aria-hidden="true"><div class="flip"><img src="boy.png" alt=""><img class="girl" src="girl.png" alt=""></div></div></header>';
+  if(tx(S.notice))h+='<section class="box" style="--c:var(--ma);--cl:var(--ma-l)"><h2><span class="name"><i></i>'+L.notice+'</span></h2><p class="notice-body">'+esc(tx(S.notice))+"</p></section>";
+  var p=S.packet||{};
+  h+='<section class="box note"><h2><span>'+L.packet+'</span></h2><dl class="tbl">'+
+    (p.sent?'<div class="tr"><dt>'+L.sent+"</dt><dd>"+esc(fmtDate(p.sent))+"</dd></div>":"")+
+    (p.due?'<div class="tr"><dt>'+L.due+"</dt><dd>"+esc(fmtDate(p.due))+"</dd></div>":"")+
+    (tx(p)?'<div class="tr"><dt>'+L.msg+"</dt><dd>"+esc(tx(p))+"</dd></div>":"")+"</dl></section>";
+  S.subjects.forEach(function(sj){var m=SUBJ[sj.id];if(!m)return;
+    h+='<section class="box" style="--c:'+m.c+';--cl:'+m.cl+'"><h2><span class="name"><i></i>'+(lang==="en"?m.en:m.ko)+'</span><span class="alt">'+(lang==="en"?m.ko:m.en)+"</span></h2><dl class=\"tbl\">"+
+      '<div class="tr"><dt>'+L.unit+"</dt><dd>"+esc(tx(sj.unit))+"</dd></div>"+
+      (sj.hideProgress?"":'<div class="tr"><dt>'+L.progress+"</dt><dd>"+prog(sj,L)+"</dd></div>")+
+      '<div class="tr"><dt>'+L.now+"</dt><dd>"+esc(tx(sj.now))+"</dd></div>"+
+      '<div class="tr"><dt>'+L.next+"</dt><dd>"+esc(tx(sj.next))+"</dd></div>"+
+      (tx(sj.help)?'<div class="tr"><dt>'+L.help+"</dt><dd>"+esc(tx(sj.help))+"</dd></div>":"")+
+      sheetHtml(sj,L)+"</dl></section>"});
+  if(tx(S.note))h+='<section class="box note"><h2><span>'+L.note+'</span></h2><dl class="tbl"><div class="tr"><dt></dt><dd>'+esc(tx(S.note))+"</dd></div></dl></section>";
+  h+='<footer>2학년 한국어반 <span class="h">♥</span></footer></div>'+
+    '<button class="fab" id="editBtn" '+(canWrite?"":"hidden")+'>진도 수정</button>';
+  document.getElementById("app").innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"),function(b){b.onclick=function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("progress-lang",lang)}catch(e){}render()}});
+  var eb=document.getElementById("editBtn");if(eb)eb.onclick=openEditor;
+}
+
+/* ---------- teacher editing ---------- */
+var canWrite=false,ART=null,ASSETS=null,SAMPLE=null,draft=null,wlang="ko",busy=false;
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show")},2600)}
+
+function field(label,path,multi){var v=get(path);return"<label>"+label+"</label>"+(multi?'<textarea data-p="'+path+'">'+esc(v)+"</textarea>":'<input type="text" data-p="'+path+'" value="'+esc(v)+'">')}
+function get(path){return path.split(".").reduce(function(o,k){return o==null?o:o[k]},draft)}
+function set(path,val){var ks=path.split("."),o=draft;for(var i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=val}
+
+function openEditor(){draft=JSON.parse(JSON.stringify(S));draft.notice=draft.notice||{ko:"",en:""};renderEditor();document.getElementById("editor").hidden=false;document.body.style.overflow="hidden"}
+function closeEditor(){document.getElementById("editor").hidden=true;document.body.style.overflow="";applyFont(S.fontAssetId)}
+
+function renderEditor(){
+  var W=wlang,other=W==="ko"?"English":"한국어";
+  var h='<div class="ed-bar"><h2>진도 수정</h2><div class="btns"><button class="b" id="edCancel">닫기</button><button class="b primary" id="edSave">저장하고 공개</button></div></div><div class="ed">'+
+    '<fieldset><legend>쓰는 언어</legend><div class="seg" role="group"><button data-w="ko" aria-pressed="'+(W==="ko")+'">한국어로 쓰기</button><button data-w="en" aria-pressed="'+(W==="en")+'">English로 쓰기</button></div>'+
+    (SAMPLE?'<p style="margin:12px 0 0"><button class="b" id="edTr">전부 '+other+"로 번역하기</button></p><p class=\"tip\">"+(W==="ko"?"한국어로 다 쓰신 뒤 누르면 영어 칸이 자동으로 채워져요. 학부모님은 기본으로 영어를 보세요.":"Fills in the Korean fields from what you wrote in English.")+"</p>":'<p class="tip">학부모님은 기본으로 영어 화면을 보세요. 영어 칸도 꼭 채워 주세요.</p>')+"</fieldset>"+
+    '<fieldset><legend>전체 공지 (없으면 비워 두세요)</legend>'+field("방학, 행사 같은 공지 ("+(W==="ko"?"한국어":"English")+")","notice."+W,true)+"</fieldset>"+
+    '<fieldset><legend>이번 주 &amp; 숙제 패킷</legend><div class="two"><div><label>주 시작일 (월요일)</label><input type="date" data-p="weekOf" value="'+esc(draft.weekOf)+'"></div><div></div>'+
+    '<div><label>패킷 나간 날</label><input type="date" data-p="packet.sent" value="'+esc(draft.packet.sent)+'"></div><div><label>내는 날</label><input type="date" data-p="packet.due" value="'+esc(draft.packet.due)+'"></div></div>'+
+    field("패킷 안내 ("+(W==="ko"?"한국어":"English")+")","packet."+W,true)+"</fieldset>";
+  draft.subjects.forEach(function(sj,i){var m=SUBJ[sj.id];
+    h+='<fieldset style="--c:'+m.c+'"><legend>'+m.ko+" "+m.en+"</legend>"+
+      '<label>지금 배우는 차시 / 전체</label><div class="stepper"><button type="button" data-step="'+i+'" data-d="-1" aria-label="하나 빼기">−</button><input type="text" inputmode="numeric" data-p="subjects.'+i+'.current" data-num value="'+esc(sj.current)+'"><span>/</span><input type="text" inputmode="numeric" data-p="subjects.'+i+'.total" data-num value="'+esc(sj.total)+'"><button type="button" data-step="'+i+'" data-d="1" aria-label="하나 더하기">+</button></div>'+
+      field("단원","subjects."+i+".unit."+W)+field("이번 주에 배워요","subjects."+i+".now."+W,true)+field("다음에 배워요","subjects."+i+".next."+W)+field("집에서 도와주세요","subjects."+i+".help."+W,true)+
+      (ASSETS?'<label>복습지 그림 (선택)</label><div class="two"><div><input type="file" accept="image/*" data-up="'+i+'.page"><p class="tip">'+(sj.sheet&&sj.sheet.page?"✓ 복습지가 올라가 있어요":"없음")+'</p></div><div><input type="file" accept="image/*" data-up="'+i+'.key"><p class="tip">정답지 '+(sj.sheet&&sj.sheet.key?"✓ 올라가 있어요":"없음")+'</p></div></div>'+(sj.sheet&&sj.sheet.page?'<button type="button" class="b" data-rm="'+i+'">복습지 내리기</button>':""):"")+"</fieldset>"});
+  h+="<fieldset><legend>선생님 말씀 (없으면 비워 두세요)</legend>"+field("("+(W==="ko"?"한국어":"English")+")","note."+W,true)+"</fieldset>";
+  if(ASSETS)h+='<fieldset><legend>글꼴</legend><p class="tip" style="margin-top:0">강원교육모두 Bold 글꼴 파일(.ttf, .otf, .woff)을 한 번 올리면 학부모님 화면에도 이 글꼴로 보여요.</p><p style="margin:10px 0 0"><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2"></p><p class="tip" id="fontState">'+(draft.fontAssetId?"✓ 글꼴이 올라가 있어요":"아직 올린 글꼴이 없어요")+"</p></fieldset>";
+  h+="</div>";
+  var ed=document.getElementById("editor");ed.innerHTML=h;
+  Array.prototype.forEach.call(ed.querySelectorAll("[data-p]"),function(el){el.addEventListener("input",function(){var v=el.value;if(el.hasAttribute("data-num"))v=Math.max(0,parseInt(v,10)||0);set(el.getAttribute("data-p"),v)})});
+  Array.prototype.forEach.call(ed.querySelectorAll("[data-step]"),function(b){b.onclick=function(){var sj=draft.subjects[+b.getAttribute("data-step")];sj.current=Math.min(+sj.total||99,Math.max(0,(+sj.current||0)+(+b.getAttribute("data-d"))));b.parentNode.querySelector('[data-p$=".current"]').value=sj.current}});
+  Array.prototype.forEach.call(ed.querySelectorAll("[data-w]"),function(b){b.onclick=function(){wlang=b.getAttribute("data-w");renderEditor()}});
+  document.getElementById("edCancel").onclick=closeEditor;
+  document.getElementById("edSave").onclick=save;
+  var tr=document.getElementById("edTr");if(tr)tr.onclick=translate;
+  Array.prototype.forEach.call(ed.querySelectorAll("[data-up]"),function(inp){inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;var a=inp.getAttribute("data-up").split("."),sj=draft.subjects[+a[0]],tip=inp.nextElementSibling;tip.textContent="올리는 중…";
+    ASSETS.upload(f).then(function(r){sj.sheet=sj.sheet||{};sj.sheet[a[1]]=r.id;tip.textContent="✓ 올렸어요. 저장하면 보여요."}).catch(function(e){tip.textContent="올리지 못했어요 ("+(e&&e.code||"오류")+")"})}});
+  Array.prototype.forEach.call(ed.querySelectorAll("[data-rm]"),function(b){b.onclick=function(){delete draft.subjects[+b.getAttribute("data-rm")].sheet;renderEditor()}});
+  var ff=document.getElementById("fontFile");if(ff)ff.onchange=uploadFont;
+}
+
+function collect(from){var o={notice:draft.notice[from]||"",packet:draft.packet[from]||"",note:draft.note[from]||"",subjects:draft.subjects.map(function(s){return{unit:s.unit[from]||"",now:s.now[from]||"",next:s.next[from]||"",help:s.help[from]||""}})};return o}
+function translate(){if(busy)return;var from=wlang,to=from==="ko"?"en":"ko",btn=document.getElementById("edTr");busy=true;btn.disabled=true;btn.textContent="번역하는 중…";
+  var src=collect(from);
+  var prompt=(to==="en"?"Translate every string value in this JSON from Korean into simple, warm English for parents of 2nd graders who don’t speak Korean. A Korean textbook lesson like \"13과\" becomes \"Lesson 13\"; \"3단원\" becomes \"Unit 3\". Keep the titles of Korean textbook lessons in Korean (for example \"Lesson 11: 우리 집 앞에 공원이 있습니다\"). Keep empty strings empty.":"Translate every string value in this JSON from English into natural, friendly Korean that a 2nd-grade teacher would write to parents. Keep empty strings empty.")+" Return only JSON with exactly the same structure and keys.\n\n"+JSON.stringify(src);
+  SAMPLE.json(prompt,{modelTier:"quick"}).then(function(r){
+    if(!r||!r.subjects)throw{code:"bad"};
+    draft.notice[to]=r.notice||"";draft.packet[to]=r.packet||"";draft.note[to]=r.note||"";
+    draft.subjects.forEach(function(s,i){var x=r.subjects[i]||{};["unit","now","next","help"].forEach(function(k){s[k][to]=x[k]||""})});
+    busy=false;wlang=to;renderEditor();toast(to==="en"?"영어로 번역했어요. 확인해 보세요.":"한국어로 번역했어요.");
+  }).catch(function(e){busy=false;btn.disabled=false;btn.textContent="다시 번역하기";toast(e&&e.code==="not_granted"?"번역 권한이 꺼져 있어요.":e&&e.code==="rate_limited"?"잠시 후에 다시 눌러 주세요.":"번역이 안 됐어요. 다시 눌러 주세요.")})}
+
+function uploadFont(e){var f=e.target.files&&e.target.files[0];if(!f)return;var st=document.getElementById("fontState");st.textContent="올리는 중…";
+  ASSETS.upload(f).then(function(r){draft.fontAssetId=r.id;applyFont(r.id);st.textContent="✓ 글꼴을 올렸어요. 저장하면 학부모님 화면에도 적용돼요."}).catch(function(err){st.textContent="글꼴을 올리지 못했어요 ("+(err&&err.code||"오류")+"). 파일 형식(.ttf/.otf/.woff)을 확인해 주세요."})}
+
+function buildDoc(s){var json=JSON.stringify(s).replace(/</g,"\\u003c");
+  return"<!doctype html>\n<html lang=\"ko\">\n<head>\n"+HEAD+'<style id="app-style">'+STYLE+"</style>\n</head>\n<body>\n"+BODY+'<script id="state" type="application/json">'+json+"<\/script>\n"+'<script id="app-script">'+SCRIPT+"<\/script>\n</body>\n</html>\n"}
+
+function save(){if(busy)return;busy=true;var btn=document.getElementById("edSave");btn.disabled=true;btn.textContent="저장 중…";
+  draft.updated=new Date().toISOString();
+  ART.publish(buildDoc(draft)).catch(function(e){busy=false;btn.disabled=false;btn.textContent="저장하고 공개";
+    var c=e&&e.code;
+    if(c==="conflict"){toast("다른 곳에서 먼저 저장됐어요. 새로 불러와요.");return}
+    if(c==="not_writer"||c==="not_granted"||c==="not_declared"||c==="capability_disabled"){canWrite=false;closeEditor();render();toast("이 화면에서는 수정할 수 없어요.");return}
+    if(c==="rate_limited"){toast("너무 자주 저장했어요. 잠시 후 다시 눌러 주세요.");return}
+    toast("저장하지 못했어요. 다시 눌러 주세요.")})}
+
+applyFont(S.fontAssetId);
+render();
+
+})();
+</script>
+</body>
+</html>
